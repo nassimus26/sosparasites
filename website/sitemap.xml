@@ -2,38 +2,66 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sosparasites.com/</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://sosparasites.com/blog.php</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://sosparasites.com/tarifs.php</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sosparasites.com/zones.php</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sosparasites.com/nous-rejoindre.php</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sosparasites.com/devis.php</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sosparasites.fr/mentions-legales.php</loc>
-    <lastmod>2026-11-09</lastmod>
+    <loc>https://sosparasites.com/mentions-legales.php</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
+
+  <!-- 20 SEO Blog Articles (2 per pest) -->
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-des-punaises-de-lit</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=reconnaitre-et-prevenir-les-punaises-de-lit</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-des-cafards-et-blattes</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=reconnaitre-et-traiter-une-infestation-de-blattes</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-des-souris-et-des-rats</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=prevenir-et-traiter-une-invasion-de-rongeurs</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-des-fourmis-dans%20la-maison</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=fourmis-charpentieres-et-fourmis-d-argentine</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-d-un-nid-de-guepes-ou-frelons</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=frelon-asiatique-danger-et-eradication</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-des-puces-de-parquet</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=piqures-de-puces-symptomes-et-traitement-du-logement</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-des-mouches-et-moucherons</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=invasion-de-moucherons-solutions-professionnelles</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-des-mites-alimentaires-et-vestimentaires</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=prevenir-les-trous-de-mites-dans-les-vetements</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-des-araignees-en-cave-et-maison</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=arachnophobie-solutions-anti-araignees</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=comment-se-debarrasser-des-moustiques-tigres</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sosparasites.com/article.php?slug=piqures-de-moustiques-prevention-et-traitements</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

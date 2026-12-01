@@ -156,6 +156,7 @@ require_once __DIR__ . '/lang.php';
                     <a href="/#nuisibles" class="hover:text-red-600 transition"><?= __('nav_pests') ?></a>
                     <a href="/tarifs.php" class="hover:text-red-600 transition"><?= __('nav_tarifs') ?></a>
                     <a href="/zones.php" class="hover:text-red-600 transition"><?= __('nav_zones') ?></a>
+                    <a href="/blog.php" class="hover:text-red-600 transition"><?= __('nav_blog') ?></a>
                     <a href="/nous-rejoindre.php" class="hover:text-sky-600 transition font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200"><?= __('nav_partners') ?></a>
                     <a href="/#processus" class="hover:text-red-600 transition"><?= __('nav_process') ?></a>
                     <a href="/#contact" class="hover:text-red-600 transition"><?= __('nav_contact') ?></a>
@@ -189,6 +190,7 @@ require_once __DIR__ . '/lang.php';
             <a href="/#nuisibles" class="block py-2 text-base font-semibold text-gray-800 hover:text-red-600"><?= __('nav_pests') ?></a>
             <a href="/tarifs.php" class="block py-2 text-base font-semibold text-gray-800 hover:text-red-600"><?= __('nav_tarifs') ?></a>
             <a href="/zones.php" class="block py-2 text-base font-semibold text-gray-800 hover:text-red-600"><?= __('nav_zones') ?></a>
+            <a href="/blog.php" class="block py-2 text-base font-semibold text-gray-800 hover:text-red-600"><?= __('nav_blog') ?></a>
             <a href="/nous-rejoindre.php" class="block py-2 text-base font-semibold text-sky-700 hover:text-sky-800 font-bold"><?= __('nav_partners') ?></a>
             <a href="/#contact" class="block py-2 text-base font-semibold text-gray-800 hover:text-red-600"><?= __('nav_contact') ?></a>
         </div>
