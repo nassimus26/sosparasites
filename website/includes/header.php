@@ -11,9 +11,9 @@ require_once __DIR__ . '/lang.php';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $pageTitle ?? 'SOS PARASITES - Anti-Nuisibles 24/7 Île-de-France, Marseille & Lyon' ?></title>
+    <title><?= $pageTitle ?? 'SOS PARASITES : SOS Nuisibles & Urgence SOS Punaise de Lit 24/7' ?></title>
     <meta name="description" content="<?= $pageDesc ?? __('hero_desc') ?>">
-    <meta name="keywords" content="punaises de lit, punese de lit, punaises de lit spécialiste, traitement punaises de lit, extermination cafards, traitement rats souris, destruction nid de guêpes, puces, moustiques, entreprise anti nuisible, société désinsectisation, dératisation, désinfection, devis gratuit, intervention urgente 24/7, sos parasites">
+    <meta name="keywords" content="sos nuisibles, sos nuisible, sos punaise, sos punaises, sos punaises de lit, sos dératisation, sos désinsectisation, punaises de lit, punese de lit, punaises de lit spécialiste, traitement punaises de lit, extermination cafards, sos rats souris, destruction nids de guêpes, puces, moustiques, entreprise anti nuisible, société désinsectisation, dératisation, désinfection, devis gratuit, intervention urgente 24/7, sos parasites">
     <meta name="author" content="SOS PARASITES">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <?php
@@ -39,13 +39,15 @@ require_once __DIR__ . '/lang.php';
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
+      "@type": ["LocalBusiness", "EmergencyService"],
       "name": "SOS PARASITES",
-      "description": "Expert en traitement et extermination de nuisibles : punaises de lit, cafards, rats, souris, guêpes, puces et moustiques.",
+      "alternateName": ["SOS Nuisibles", "SOS Punaise de Lit", "SOS Dératisation", "SOS Désinsectisation"],
+      "description": "Service d'urgence SOS Nuisibles & SOS Punaise de Lit. Traitement et extermination de punaises de lit, cafards, rats, souris et guêpes.",
       "telephone": "+33771502678",
       "email": "contact@sosparasites.fr",
       "url": "https://<?= $host ?>",
       "areaServed": ["Paris", "Île-de-France", "Marseille", "Lyon"],
+      "serviceType": ["Dératisation", "Désinsectisation", "Traitement Punaises de Lit", "Destruction Nids de Guêpes"],
       "priceRange": "Sur Devis",
       "openingHours": "Mo-Su 00:00-24:00"
     }
@@ -151,13 +153,20 @@ require_once __DIR__ . '/lang.php';
                     </div>
                 </a>
 
-                <nav class="hidden xl:flex items-center gap-4 text-xs font-semibold text-gray-700">
+                <?php
+                $currentUri = $_SERVER['REQUEST_URI'] ?? '/';
+                $isPartenairesActive = str_contains($currentUri, 'nous-rejoindre');
+                $isTarifsActive = str_contains($currentUri, 'tarifs');
+                $isZonesActive = str_contains($currentUri, 'zones');
+                $isBlogActive = str_contains($currentUri, 'blog') || str_contains($currentUri, 'article');
+                ?>
+                <nav class="hidden xl:flex items-center gap-5 text-xs font-semibold text-gray-700">
                     <a href="/" class="hover:text-red-600 transition"><?= __('nav_home') ?></a>
                     <a href="/#nuisibles" class="hover:text-red-600 transition"><?= __('nav_pests') ?></a>
-                    <a href="/tarifs.php" class="hover:text-red-600 transition"><?= __('nav_tarifs') ?></a>
-                    <a href="/zones.php" class="hover:text-red-600 transition"><?= __('nav_zones') ?></a>
-                    <a href="/blog.php" class="hover:text-red-600 transition"><?= __('nav_blog') ?></a>
-                    <a href="/nous-rejoindre.php" class="hover:text-sky-600 transition font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200"><?= __('nav_partners') ?></a>
+                    <a href="/tarifs.php" class="hover:text-red-600 transition <?= $isTarifsActive ? 'text-red-600 font-bold' : '' ?>"><?= __('nav_tarifs') ?></a>
+                    <a href="/zones.php" class="hover:text-red-600 transition <?= $isZonesActive ? 'text-red-600 font-bold' : '' ?>"><?= __('nav_zones') ?></a>
+                    <a href="/blog.php" class="hover:text-red-600 transition <?= $isBlogActive ? 'text-red-600 font-bold' : '' ?>"><?= __('nav_blog') ?></a>
+                    <a href="/nous-rejoindre.php" class="transition <?= $isPartenairesActive ? 'bg-sky-600 text-white px-2.5 py-1 rounded-lg font-bold shadow-sm' : 'text-sky-700 hover:text-sky-600 font-bold' ?>"><?= __('nav_partners') ?></a>
                     <a href="/#processus" class="hover:text-red-600 transition"><?= __('nav_process') ?></a>
                     <a href="/#contact" class="hover:text-red-600 transition"><?= __('nav_contact') ?></a>
                 </nav>

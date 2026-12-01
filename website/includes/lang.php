@@ -1,8 +1,7 @@
 <?php
 /**
- * Bilingual Support (French & English) with Smart DNS & Accept-Language Detection
- * - .com domain defaults to English (unless browser prefers French)
- * - .fr domain defaults to French (unless browser prefers English)
+ * Bilingual Support with Domain-Based Language Routing (.fr = FR, .com = EN)
+ * Optimized for International SEO with Hreflang support
  */
 
 declare(strict_types=1);
@@ -11,38 +10,26 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// 1. Handle explicit language selection via GET (?lang=fr or ?lang=en) or cookie
-if (isset($_GET['lang']) && in_array($_GET['lang'], ['fr', 'en'], true)) {
-    $_SESSION['lang'] = $_GET['lang'];
-    setcookie('sos_lang', $_GET['lang'], time() + (86400 * 30), '/');
-} elseif (isset($_COOKIE['sos_lang']) && in_array($_COOKIE['sos_lang'], ['fr', 'en'], true)) {
-    $_SESSION['lang'] = $_COOKIE['sos_lang'];
-} else {
-    // 2. Smart Detection based on DNS (.com vs others) and Accept-Language header
-    $host = $_SERVER['HTTP_HOST'] ?? 'sosparasites.fr';
-    $isComDomain = (str_ends_with(strtolower($host), '.com') || str_contains(strtolower($host), '.com'));
+$host = $_SERVER['HTTP_HOST'] ?? 'sosparasites.fr';
+$isComDomain = (str_ends_with(strtolower($host), '.com') || str_contains(strtolower($host), '.com'));
 
-    $acceptLang = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '';
-    $firstLang = strtolower(substr($acceptLang, 0, 2));
+// Handle domain-based redirection when language is switched via GET
+if (isset($_GET['lang'])) {
+    $requestedLang = $_GET['lang'] === 'en' ? 'en' : 'fr';
+    $targetUri = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
 
-    if ($isComDomain) {
-        // .com default is English, except if browser's first language is French
-        if ($firstLang === 'fr') {
-            $_SESSION['lang'] = 'fr';
-        } else {
-            $_SESSION['lang'] = 'en';
-        }
-    } else {
-        // .fr / default is French, except if browser's first language is English
-        if ($firstLang === 'en') {
-            $_SESSION['lang'] = 'en';
-        } else {
-            $_SESSION['lang'] = 'fr';
-        }
+    if ($requestedLang === 'en' && !$isComDomain) {
+        header('Location: https://sosparasites.com' . $targetUri, true, 301);
+        exit;
+    } elseif ($requestedLang === 'fr' && $isComDomain) {
+        header('Location: https://sosparasites.fr' . $targetUri, true, 301);
+        exit;
     }
 }
 
-$currentLang = $_SESSION['lang'] ?? 'fr';
+// Set language based strictly on domain (.com = en, others/local = fr)
+$currentLang = $isComDomain ? 'en' : 'fr';
+$_SESSION['lang'] = $currentLang;
 
 $translations = [
     'fr' => [
@@ -60,9 +47,9 @@ $translations = [
 
         // Hero
         'hero_badge' => 'Urgence Nuisibles 24h/24 & 7j/7 - Intervention Rapide en 1h',
-        'hero_title_1' => 'SOS PARASITES :',
-        'hero_title_2' => 'Solution Anti-Nuisibles',
-        'hero_desc' => 'Expert en traitement et extermination de nuisibles : punaises de lit, cafards, rats, souris, guêpes, frelons, puces et moustiques. Intervention rapide 24/7, devis gratuit.',
+        'hero_title_1' => 'SOS PARASITES & SOS Nuisibles :',
+        'hero_title_2' => 'Urgence SOS Punaise de Lit & Dératisation',
+        'hero_desc' => 'Service d\'urgence SOS Nuisibles & SOS Punaise de Lit. Traitement et extermination professionnelle de punaises de lit, cafards, rats, souris, guêpes et frelons. Intervention rapide 24/7, devis gratuit.',
         'call_expert' => 'Appeler Un Expert Maintenant',
         'request_quote' => 'Demander Un Devis En Ligne',
         'benefit_1' => 'Déplacement 1H',
@@ -164,9 +151,9 @@ $translations = [
 
         // Hero
         'hero_badge' => 'Pest Emergency 24/7 - Rapid Intervention in 1h',
-        'hero_title_1' => 'SOS PARASITES :',
-        'hero_title_2' => 'Pest Control Solutions',
-        'hero_desc' => 'Expert pest control and extermination: bed bugs, roaches, rats, mice, wasps, hornets, fleas, and mosquitoes. Rapid 24/7 intervention, free quote.',
+        'hero_title_1' => 'SOS PARASITES & SOS Pest Control:',
+        'hero_title_2' => 'Emergency Bed Bug & Pest Extermination',
+        'hero_desc' => 'Emergency SOS Pest Control & Bed Bug Extermination. Professional rodent control, disinfection, and pest treatment. Rapid 24/7 intervention, free quote.',
         'call_expert' => 'Call An Expert Now',
         'request_quote' => 'Request Online Quote',
         'benefit_1' => '1H Response',
