@@ -23,6 +23,9 @@ require_once __DIR__ . '/lang.php';
     $canonicalUrl = $protocol . $host . $uri;
     ?>
     <link rel="canonical" href="<?= $canonicalUrl ?>">
+    <link rel="alternate" hreflang="fr" href="<?= $protocol . $host . $uri ?>">
+    <link rel="alternate" hreflang="en" href="<?= $protocol . $host . $uri ?>?lang=en">
+    <link rel="alternate" hreflang="x-default" href="<?= $protocol . $host . $uri ?>">
 
     <!-- Open Graph SEO -->
     <meta property="og:type" content="website">
