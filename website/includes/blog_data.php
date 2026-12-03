@@ -343,7 +343,7 @@ function export_blog_data(): array {
         // 4. FOURMIS / ANTS
         // ---------------------------------------------------------------------
         [
-            'slug' => 'comment-se-debarrasser-des-fourmis-dans la-maison',
+            'slug' => 'comment-se-debarrasser-des-fourmis-dans-la-maison',
             'pest_id' => 'fourmis',
             'date' => '2026-11-08',
             'read_time' => '5 min',
