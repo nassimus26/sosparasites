@@ -11,21 +11,22 @@ require_once __DIR__ . '/includes/lang.php';
 require_once __DIR__ . '/includes/blog_data.php';
 
 $allArticles = export_blog_data();
-$slug = isset($_GET['slug']) ? trim((string)$_GET['slug']) : '';
-
-// Find article by slug
+$requestPath = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+$slug = $requestPath === '/article.php' ? ($_GET['slug'] ?? '') : basename(rtrim($requestPath, '/'));
 $article = null;
-foreach ($allArticles as $art) {
-    if ($art['slug'] === $slug) {
-        $article = $art;
+foreach ($allArticles as $candidate) {
+    if (is_string($slug) && in_array($slug, array_merge([$candidate['slug']], array_values($candidate['slugs'])), true)) {
+        $article = $candidate;
         break;
     }
 }
-
-// Fallback to first article if not found
-if (!$article && !empty($allArticles)) {
-    $article = $allArticles[0];
+if (!$article) seo_not_found();
+if ($requestPath !== article_path($article, $currentLang)) {
+    seo_redirect(article_path($article, $currentLang), $currentLang);
 }
+$alternatePaths = ['fr' => article_path($article, 'fr'), 'en' => article_path($article, 'en')];
+$articleUrl = seo_origin($currentLang) . article_path($article, $currentLang);
+$canonicalUrl = $articleUrl;
 
 $titleText = $article['title'][$currentLang] ?? $article['title']['fr'];
 $excerptText = $article['excerpt'][$currentLang] ?? $article['excerpt']['fr'];
@@ -36,46 +37,21 @@ $pageDesc = htmlspecialchars($excerptText);
 
 require_once __DIR__ . '/includes/header.php';
 
-// Canonical and Schema.org BlogPosting
-$protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)) ? "https://" : "https://";
-$host = $_SERVER['HTTP_HOST'] ?? 'sosparasites.com';
-$articleUrl = $protocol . $host . "/article.php?slug=" . urlencode($article['slug']);
 ?>
-
-<!-- Schema.org BlogPosting JSON-LD for Google Search Crawlers -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "<?= $articleUrl ?>"
-  },
-  "headline": "<?= addslashes($titleText) ?>",
-  "description": "<?= addslashes($excerptText) ?>",
-  "image": "https://<?= $host ?><?= $article['image'] ?>",
-  "author": {
-    "@type": "Organization",
-    "name": "SOS PARASITES",
-    "url": "https://<?= $host ?>"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "SOS PARASITES",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://<?= $host ?>/imgs/bugs.png"
-    }
-  },
-  "datePublished": "<?= $article['date'] ?>",
-  "dateModified": "<?= $article['date'] ?>"
-}
-</script>
+<script type="application/ld+json"><?= json_encode([
+    '@context' => 'https://schema.org', '@type' => 'BlogPosting',
+    'mainEntityOfPage' => $articleUrl, 'headline' => $titleText,
+    'description' => $excerptText, 'inLanguage' => $currentLang,
+    'image' => seo_origin($currentLang) . $article['image'],
+    'author' => ['@type' => 'Organization', 'name' => 'SOS PARASITES'],
+    'publisher' => ['@type' => 'Organization', 'name' => 'SOS PARASITES'],
+    'datePublished' => $article['date'], 'dateModified' => $article['date']
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
 
 <div class="bg-slate-900 text-white py-12 px-4">
     <div class="max-w-4xl mx-auto space-y-4">
         <div class="flex items-center gap-2 text-xs text-slate-400">
-            <a href="/" class="hover:text-white transition">Accueil</a>
+            <a href="/" class="hover:text-white transition"> <?= __('nav_home') ?></a>
             <span>/</span>
             <a href="/blog.php" class="hover:text-white transition">Blog</a>
             <span>/</span>
@@ -87,11 +63,11 @@ $articleUrl = $protocol . $host . "/article.php?slug=" . urlencode($article['slu
         </h1>
 
         <div class="flex flex-wrap items-center gap-4 text-xs text-slate-400 pt-2 border-t border-slate-800">
-            <span class="flex items-center gap-1.5"><i data-lucide="user" class="w-4 h-4 text-red-500"></i> Équipe SOS PARASITES</span>
+            <span class="flex items-center gap-1.5"><i data-lucide="user" class="w-4 h-4 text-red-500"></i> <?= $currentLang === 'en' ? 'SOS PARASITES Team' : 'Équipe SOS PARASITES' ?></span>
             <span>•</span>
             <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-4 h-4 text-red-500"></i> <?= date('d/m/Y', strtotime($article['date'])) ?></span>
             <span>•</span>
-            <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-red-500"></i> Temps de lecture : <?= $article['read_time'] ?></span>
+            <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-red-500"></i> <?= $currentLang === 'en' ? 'Reading time:' : 'Temps de lecture :' ?> <?= $article['read_time'] ?></span>
         </div>
     </div>
 </div>
@@ -113,6 +89,7 @@ $articleUrl = $protocol . $host . "/article.php?slug=" . urlencode($article['slu
 
         </article>
 
+        <?php $relatedPest = $article['pest_id']; $excludeArticle = $article['slug']; require __DIR__ . '/includes/related.php'; ?>
         <!-- Emergency Phone CTA Banner inside Article -->
         <div class="my-12 bg-gradient-to-br from-red-600 via-red-700 to-red-800 text-white rounded-3xl p-8 shadow-xl text-center space-y-4">
             <h3 class="text-2xl font-black">
@@ -137,7 +114,7 @@ $articleUrl = $protocol . $host . "/article.php?slug=" . urlencode($article['slu
                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
                 <?= ($currentLang === 'en') ? 'Back to all articles' : 'Retour à la liste des articles' ?>
             </a>
-            <a href="#contact" class="bg-slate-900 text-white font-semibold px-4 py-2 rounded-xl text-xs hover:bg-slate-800 transition">
+            <a href="/#contact" class="bg-slate-900 text-white font-semibold px-4 py-2 rounded-xl text-xs hover:bg-slate-800 transition">
                 <?= ($currentLang === 'en') ? 'Request quote' : 'Demander un devis' ?>
             </a>
         </div>

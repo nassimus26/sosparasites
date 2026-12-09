@@ -18,4 +18,4 @@ echo "Appuyez sur [Ctrl + C] pour arrêter le serveur."
 echo ""
 
 # Lancement du serveur intégré PHP 8 pointant sur le dossier website/
-php -S "${HOST}:${PORT}" -t website
+php -S "${HOST}:${PORT}" -t website website/router.php

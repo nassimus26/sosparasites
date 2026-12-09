@@ -40,16 +40,9 @@ require_once __DIR__ . '/../protected/config.php';
                 <div>
                     <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Nuisibles Traités</h4>
                     <ul class="space-y-1.5 text-xs">
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Punaises de lit</a></li>
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Cafards et blattes</a></li>
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Souris et rats</a></li>
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Fourmis</a></li>
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Guêpes et frelons</a></li>
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Puces</a></li>
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Mouches et moucherons</a></li>
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Mites</a></li>
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Araignées</a></li>
-                        <li><a href="/#nuisibles" class="hover:text-white transition">Moustiques</a></li>
+                        <?php require_once __DIR__ . '/services_data.php'; foreach (get_services_data() as $footerService): ?>
+                        <li><a href="<?= service_path($footerService, $currentLang) ?>" class="hover:text-white transition">SOS <?= htmlspecialchars($footerService['name'][$currentLang]) ?></a></li>
+                        <?php endforeach; ?>
                     </ul>
                 </div>
 

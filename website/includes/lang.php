@@ -6,30 +6,14 @@
 
 declare(strict_types=1);
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+require_once __DIR__ . '/seo.php';
+$currentLang = seo_language();
+$path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+if (isset($_GET['lang']) && is_string($_GET['lang']) && in_array($_GET['lang'], ['fr', 'en'], true)) {
+    $requestedLang = $_GET['lang'];
+    $equivalents = seo_equivalents(rtrim($path, '/') ?: '/');
+    seo_redirect($equivalents[$requestedLang], $requestedLang);
 }
-
-$host = $_SERVER['HTTP_HOST'] ?? 'sosparasites.fr';
-$isComDomain = (str_ends_with(strtolower($host), '.com') || str_contains(strtolower($host), '.com'));
-
-// Handle domain-based redirection when language is switched via GET
-if (isset($_GET['lang'])) {
-    $requestedLang = $_GET['lang'] === 'en' ? 'en' : 'fr';
-    $targetUri = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
-
-    if ($requestedLang === 'en' && !$isComDomain) {
-        header('Location: https://sosparasites.com' . $targetUri, true, 301);
-        exit;
-    } elseif ($requestedLang === 'fr' && $isComDomain) {
-        header('Location: https://sosparasites.fr' . $targetUri, true, 301);
-        exit;
-    }
-}
-
-// Set language based strictly on domain (.com = en, others/local = fr)
-$currentLang = $isComDomain ? 'en' : 'fr';
-$_SESSION['lang'] = $currentLang;
 
 $translations = [
     'fr' => [

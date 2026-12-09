@@ -6,8 +6,6 @@
 
 declare(strict_types=1);
 
-export_blog_data();
-
 function export_blog_data(): array {
     return [
         // ---------------------------------------------------------------------
@@ -15,6 +13,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-des-punaises-de-lit',
+            'slugs' => ['fr' => 'comment-se-debarrasser-des-punaises-de-lit', 'en' => 'how-to-get-rid-of-bed-bugs'],
             'pest_id' => 'punaises-de-lit',
             'date' => '2026-11-01',
             'read_time' => '6 min',
@@ -94,6 +93,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'reconnaitre-et-prevenir-les-punaises-de-lit',
+            'slugs' => ['fr' => 'reconnaitre-et-prevenir-les-punaises-de-lit', 'en' => 'how-to-identify-and-prevent-bed-bugs'],
             'pest_id' => 'punaises-de-lit',
             'date' => '2026-11-03',
             'read_time' => '5 min',
@@ -175,6 +175,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-des-cafards-et-blattes',
+            'slugs' => ['fr' => 'comment-se-debarrasser-des-cafards-et-blattes', 'en' => 'how-to-get-rid-of-cockroaches'],
             'pest_id' => 'cafards-blattes',
             'date' => '2026-11-04',
             'read_time' => '6 min',
@@ -235,6 +236,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'reconnaitre-et-traiter-une-infestation-de-blattes',
+            'slugs' => ['fr' => 'reconnaitre-et-traiter-une-infestation-de-blattes', 'en' => 'recognizing-and-treating-cockroach-infestations'],
             'pest_id' => 'cafards-blattes',
             'date' => '2026-11-05',
             'read_time' => '5 min',
@@ -274,6 +276,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-des-souris-et-des-rats',
+            'slugs' => ['fr' => 'comment-se-debarrasser-des-souris-et-des-rats', 'en' => 'how-to-get-rid-of-mice-and-rats'],
             'pest_id' => 'souris-rats',
             'date' => '2026-11-06',
             'read_time' => '6 min',
@@ -309,6 +312,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'prevenir-et-traiter-une-invasion-de-rongeurs',
+            'slugs' => ['fr' => 'prevenir-et-traiter-une-invasion-de-rongeurs', 'en' => 'preventing-and-treating-rodent-invasions'],
             'pest_id' => 'souris-rats',
             'date' => '2026-11-07',
             'read_time' => '5 min',
@@ -344,6 +348,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-des-fourmis-dans-la-maison',
+            'slugs' => ['fr' => 'comment-se-debarrasser-des-fourmis-dans-la-maison', 'en' => 'how-to-get-rid-of-ants'],
             'pest_id' => 'fourmis',
             'date' => '2026-11-08',
             'read_time' => '5 min',
@@ -375,6 +380,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'fourmis-charpentieres-et-fourmis-d-argentine',
+            'slugs' => ['fr' => 'fourmis-charpentieres-et-fourmis-d-argentine', 'en' => 'carpenter-ants-and-invasive-ant-species'],
             'pest_id' => 'fourmis',
             'date' => '2026-11-09',
             'read_time' => '5 min',
@@ -408,6 +414,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-d-un-nid-de-guepes-ou-frelons',
+            'slugs' => ['fr' => 'comment-se-debarrasser-d-un-nid-de-guepes-ou-frelons', 'en' => 'how-to-deal-with-a-wasp-or-hornet-nest'],
             'pest_id' => 'guepes-frelons',
             'date' => '2026-11-10',
             'read_time' => '5 min',
@@ -437,6 +444,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'frelon-asiatique-danger-et-eradication',
+            'slugs' => ['fr' => 'frelon-asiatique-danger-et-eradication', 'en' => 'asian-hornet-identification-and-removal'],
             'pest_id' => 'guepes-frelons',
             'date' => '2026-11-11',
             'read_time' => '5 min',
@@ -468,6 +476,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-des-puces-de-parquet',
+            'slugs' => ['fr' => 'comment-se-debarrasser-des-puces-de-parquet', 'en' => 'how-to-get-rid-of-fleas'],
             'pest_id' => 'puces',
             'date' => '2026-11-12',
             'read_time' => '5 min',
@@ -495,6 +504,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'piqures-de-puces-symptomes-et-traitement-du-logement',
+            'slugs' => ['fr' => 'piqures-de-puces-symptomes-et-traitement-du-logement', 'en' => 'flea-bites-and-home-treatment'],
             'pest_id' => 'puces',
             'date' => '2026-11-13',
             'read_time' => '5 min',
@@ -524,6 +534,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-des-mouches-et-moucherons',
+            'slugs' => ['fr' => 'comment-se-debarrasser-des-mouches-et-moucherons', 'en' => 'how-to-get-rid-of-flies-and-midges'],
             'pest_id' => 'mouches-moucherons',
             'date' => '2026-11-14',
             'read_time' => '5 min',
@@ -549,6 +560,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'invasion-de-moucherons-solutions-professionnelles',
+            'slugs' => ['fr' => 'invasion-de-moucherons-solutions-professionnelles', 'en' => 'midge-infestations-professional-solutions'],
             'pest_id' => 'mouches-moucherons',
             'date' => '2026-11-15',
             'read_time' => '5 min',
@@ -578,6 +590,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-des-mites-alimentaires-et-vestimentaires',
+            'slugs' => ['fr' => 'comment-se-debarrasser-des-mites-alimentaires-et-vestimentaires', 'en' => 'how-to-get-rid-of-clothes-and-pantry-moths'],
             'pest_id' => 'mites',
             'date' => '2026-11-16',
             'read_time' => '5 min',
@@ -605,6 +618,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'prevenir-les-trous-de-mites-dans-les-vetements',
+            'slugs' => ['fr' => 'prevenir-les-trous-de-mites-dans-les-vetements', 'en' => 'preventing-moth-holes-in-clothing'],
             'pest_id' => 'mites',
             'date' => '2026-11-17',
             'read_time' => '5 min',
@@ -634,6 +648,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-des-araignees-en-cave-et-maison',
+            'slugs' => ['fr' => 'comment-se-debarrasser-des-araignees-en-cave-et-maison', 'en' => 'how-to-deal-with-spiders-at-home'],
             'pest_id' => 'araignees',
             'date' => '2026-11-18',
             'read_time' => '5 min',
@@ -659,6 +674,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'arachnophobie-solutions-anti-araignees',
+            'slugs' => ['fr' => 'arachnophobie-solutions-anti-araignees', 'en' => 'spider-repellents-and-barrier-solutions'],
             'pest_id' => 'araignees',
             'date' => '2026-11-19',
             'read_time' => '5 min',
@@ -688,6 +704,7 @@ function export_blog_data(): array {
         // ---------------------------------------------------------------------
         [
             'slug' => 'comment-se-debarrasser-des-moustiques-tigres',
+            'slugs' => ['fr' => 'comment-se-debarrasser-des-moustiques-tigres', 'en' => 'how-to-get-rid-of-tiger-mosquitoes'],
             'pest_id' => 'moustiques',
             'date' => '2026-11-20',
             'read_time' => '6 min',
@@ -719,6 +736,7 @@ function export_blog_data(): array {
         ],
         [
             'slug' => 'piqures-de-moustiques-prevention-et-traitements',
+            'slugs' => ['fr' => 'piqures-de-moustiques-prevention-et-traitements', 'en' => 'mosquito-prevention-screens-and-traps'],
             'pest_id' => 'moustiques',
             'date' => '2026-11-21',
             'read_time' => '5 min',

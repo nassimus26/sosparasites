@@ -18,75 +18,39 @@ require_once __DIR__ . '/lang.php';
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <?php
     $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off' || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)) ? "https://" : "https://";
-    $host = $_SERVER['HTTP_HOST'] ?? 'sosparasites.com';
+    $host = $currentLang === 'en' ? 'sosparasites.com' : 'sosparasites.fr';
     $uri = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
-    $canonicalUrl = $protocol . $host . $uri;
+    $alternatePaths = $alternatePaths ?? seo_equivalents($uri);
+    $canonicalUrl = $canonicalUrl ?? seo_origin($currentLang) . $alternatePaths[$currentLang];
     ?>
-    <link rel="canonical" href="<?= $canonicalUrl ?>">
-    <link rel="alternate" hreflang="fr" href="<?= $protocol . $host . $uri ?>">
-    <link rel="alternate" hreflang="en" href="<?= $protocol . $host . $uri ?>?lang=en">
-    <link rel="alternate" hreflang="x-default" href="<?= $protocol . $host . $uri ?>">
+    <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
 
-    <!-- Open Graph SEO -->
+    <!-- Cross-Domain Hreflang Tags -->
+    <link rel="alternate" hreflang="fr" href="<?= htmlspecialchars(seo_origin('fr') . $alternatePaths['fr'], ENT_QUOTES, 'UTF-8') ?>">
+    <link rel="alternate" hreflang="en" href="<?= htmlspecialchars(seo_origin('en') . $alternatePaths['en'], ENT_QUOTES, 'UTF-8') ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= htmlspecialchars(seo_origin('fr') . $alternatePaths['fr'], ENT_QUOTES, 'UTF-8') ?>">
+
+    <!-- Open Graph & Social Cards SEO -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="<?= $canonicalUrl ?>">
-    <meta property="og:title" content="<?= $pageTitle ?? 'SOS PARASITES - Anti-Nuisibles 24/7 Île-de-France, Marseille & Lyon' ?>">
+    <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8') ?>">
+    <meta property="og:title" content="<?= $pageTitle ?? 'SOS PARASITES : SOS Nuisibles & Urgence SOS Punaise de Lit 24/7' ?>">
     <meta property="og:description" content="<?= $pageDesc ?? __('hero_desc') ?>">
+    <meta property="og:image" content="<?= $protocol . $host ?>/imgs/bugs.png">
     <meta property="og:locale" content="<?= $currentLang === 'en' ? 'en_US' : 'fr_FR' ?>">
     <meta property="og:site_name" content="SOS PARASITES">
 
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= $pageTitle ?? 'SOS PARASITES : SOS Nuisibles & Urgence SOS Punaise de Lit 24/7' ?>">
+    <meta name="twitter:description" content="<?= $pageDesc ?? __('hero_desc') ?>">
+    <meta name="twitter:image" content="<?= $protocol . $host ?>/imgs/bugs.png">
+
+    <!-- Favicon and App Icons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
     <link rel="icon" type="image/png" href="/imgs/bugs.png">
     <link rel="apple-touch-icon" href="/imgs/bugs.png">
-
-    <!-- Structured Data (JSON-LD) for Google Sitelinks & SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": ["LocalBusiness", "EmergencyService"],
-      "name": "SOS PARASITES",
-      "alternateName": ["SOS Nuisibles", "SOS Punaise de Lit", "SOS Dératisation", "SOS Désinsectisation"],
-      "description": "Service d'urgence SOS Nuisibles & SOS Punaise de Lit. Traitement et extermination de punaises de lit, cafards, rats, souris et guêpes.",
-      "telephone": "+33771502678",
-      "email": "contact@sosparasites.fr",
-      "url": "https://<?= $host ?>",
-      "areaServed": ["Paris", "Île-de-France", "Marseille", "Lyon"],
-      "serviceType": ["Dératisation", "Désinsectisation", "Traitement Punaises de Lit", "Destruction Nids de Guêpes"],
-      "priceRange": "Sur Devis",
-      "openingHours": "Mo-Su 00:00-24:00"
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      "itemListElement": [
-        {
-          "@type": "SiteNavigationElement",
-          "position": 1,
-          "name": "Contact & Devis",
-          "url": "https://<?= $host ?>/#contact"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 2,
-          "name": "Tarifs",
-          "url": "https://<?= $host ?>/tarifs.php"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 3,
-          "name": "Zones d'Intervention",
-          "url": "https://<?= $host ?>/zones.php"
-        },
-        {
-          "@type": "SiteNavigationElement",
-          "position": 4,
-          "name": "Partenaires",
-          "url": "https://<?= $host ?>/nous-rejoindre.php"
-        }
-      ]
-    }
-    </script>
 
     <!-- Preconnect hints for performance -->
     <link rel="preconnect" href="https://cdn.tailwindcss.com">
@@ -135,6 +99,62 @@ require_once __DIR__ . '/lang.php';
         }
         .animate-pulse-call { animation: pulse-ring 2s infinite; }
     </style>
+
+    <!-- Structured Data (JSON-LD) for Google Sitelinks & SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["LocalBusiness", "EmergencyService"],
+      "name": "SOS PARASITES",
+      "alternateName": ["SOS Nuisibles", "SOS Punaise de Lit", "SOS Dératisation", "SOS Désinsectisation"],
+      "description": "Service d'urgence SOS Nuisibles & SOS Punaise de Lit. Traitement et extermination de punaises de lit, cafards, rats, souris et guêpes.",
+      "telephone": "+33771502678",
+      "email": "contact@sosparasites.fr",
+      "url": "https://<?= $host ?>",
+      "areaServed": ["Paris", "Île-de-France", "Marseille", "Lyon"],
+      "serviceType": ["Dératisation", "Désinsectisation", "Traitement Punaises de Lit", "Destruction Nids de Guêpes"],
+      "priceRange": "Sur Devis",
+      "openingHours": "Mo-Su 00:00-24:00"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": [
+        {
+          "@type": "SiteNavigationElement",
+          "position": 1,
+          "name": "Contact & Devis",
+          "url": "https://<?= $host ?>/#contact"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 2,
+          "name": "Tarifs",
+          "url": "https://<?= $host ?>/tarifs.php"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 3,
+          "name": "Zones d'Intervention",
+          "url": "https://<?= $host ?>/zones.php"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 4,
+          "name": "Blog",
+          "url": "https://<?= $host ?>/blog.php"
+        },
+        {
+          "@type": "SiteNavigationElement",
+          "position": 5,
+          "name": "Partenaires",
+          "url": "https://<?= $host ?>/nous-rejoindre.php"
+        }
+      ]
+    }
+    </script>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
 
@@ -177,9 +197,9 @@ require_once __DIR__ . '/lang.php';
                 <div class="hidden sm:flex items-center gap-3">
                     <!-- Language Switcher -->
                     <div class="flex items-center gap-1.5 bg-gray-100 px-3 py-1.5 rounded-xl text-xs font-bold text-gray-700 border border-gray-200 shadow-sm">
-                        <a href="?lang=fr" class="<?= $currentLang === 'fr' ? 'text-red-600 underline font-black' : 'text-gray-500 hover:text-gray-900' ?>">FR</a>
+                        <a href="<?= htmlspecialchars(seo_origin('fr') . $alternatePaths['fr'], ENT_QUOTES, 'UTF-8') ?>" class="<?= $currentLang === 'fr' ? 'text-red-600 underline font-black' : 'text-gray-500 hover:text-gray-900' ?>">FR</a>
                         <span>|</span>
-                        <a href="?lang=en" class="<?= $currentLang === 'en' ? 'text-red-600 underline font-black' : 'text-gray-500 hover:text-gray-900' ?>">EN</a>
+                        <a href="<?= htmlspecialchars(seo_origin('en') . $alternatePaths['en'], ENT_QUOTES, 'UTF-8') ?>" class="<?= $currentLang === 'en' ? 'text-red-600 underline font-black' : 'text-gray-500 hover:text-gray-900' ?>">EN</a>
                     </div>
                 </div>
 
@@ -193,9 +213,9 @@ require_once __DIR__ . '/lang.php';
             <div class="flex items-center justify-between pb-2 border-b border-gray-100">
                 <span class="text-xs font-bold text-gray-500 uppercase">Langue / Language :</span>
                 <div class="flex items-center gap-2 font-bold text-sm">
-                    <a href="?lang=fr" class="<?= $currentLang === 'fr' ? 'text-red-600 underline' : 'text-gray-600' ?>">Français</a>
+                    <a href="<?= htmlspecialchars(seo_origin('fr') . $alternatePaths['fr'], ENT_QUOTES, 'UTF-8') ?>" class="<?= $currentLang === 'fr' ? 'text-red-600 underline' : 'text-gray-600' ?>">Français</a>
                     <span>|</span>
-                    <a href="?lang=en" class="<?= $currentLang === 'en' ? 'text-red-600 underline' : 'text-gray-600' ?>">English</a>
+                    <a href="<?= htmlspecialchars(seo_origin('en') . $alternatePaths['en'], ENT_QUOTES, 'UTF-8') ?>" class="<?= $currentLang === 'en' ? 'text-red-600 underline' : 'text-gray-600' ?>">English</a>
                 </div>
             </div>
             <a href="/" class="block py-2 text-base font-semibold text-gray-800 hover:text-red-600"><?= __('nav_home') ?></a>

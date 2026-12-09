@@ -91,7 +91,7 @@ require_once __DIR__ . '/includes/header.php';
 
                         <div class="p-6">
                             <h2 class="text-xl font-bold text-gray-900 group-hover:text-red-600 transition mb-3 leading-snug">
-                                <a href="/article.php?slug=<?= $art['slug'] ?>">
+                                <a href="<?= article_path($art, $currentLang) ?>">
                                     <?= htmlspecialchars($art['title'][$currentLang] ?? $art['title']['fr']) ?>
                                 </a>
                             </h2>
@@ -104,7 +104,7 @@ require_once __DIR__ . '/includes/header.php';
 
                     <div class="p-6 pt-0 flex items-center justify-between border-t border-gray-100 mt-4 text-xs">
                         <span class="text-gray-400"><?= date('d/m/Y', strtotime($art['date'])) ?></span>
-                        <a href="/article.php?slug=<?= $art['slug'] ?>" class="font-bold text-red-600 hover:text-red-700 transition flex items-center gap-1">
+                        <a href="<?= article_path($art, $currentLang) ?>" class="font-bold text-red-600 hover:text-red-700 transition flex items-center gap-1">
                             <?= ($currentLang === 'en') ? 'Read guide' : 'Lire le guide' ?>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>

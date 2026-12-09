@@ -1,10 +1,17 @@
 # SOS PARASITES - Production .htaccess
+Options -MultiViews
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
     # Force HTTPS
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Public SEO routes (before existing-file handling, including sitemap.xml).
+    RewriteRule ^sitemap\.xml$ sitemap.php [END]
+    RewriteRule ^robots\.txt$ robots.php [END]
+    RewriteRule ^blog/[a-z0-9-]+/?$ article.php [END]
+    RewriteRule ^sos-[a-z0-9-]+/?$ service.php [END]
 
     # 301 Permanent Redirect for legacy / renamed pages (prevents 4xx errors)
     RewriteRule ^partenaires\.php$ /nous-rejoindre.php [R=301,L]

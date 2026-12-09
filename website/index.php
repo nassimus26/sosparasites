@@ -236,8 +236,10 @@ require_once __DIR__ . '/includes/header.php';
                     </div>
 
                     <div class="pt-4 border-t border-slate-700/80 flex items-center gap-3">
-                        <a href="#contact" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm text-center transition">
-                            <?= __('btn_details') ?>
+                        <?php require_once __DIR__ . '/includes/services_data.php';
+                        $pestService = array_values(array_filter(get_services_data(), fn($item) => $item['pest_id'] === $p['id']))[0]; ?>
+                        <a href="<?= service_path($pestService, $currentLang) ?>" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm text-center transition">
+                            <?= $currentLang === 'en' ? 'Treatment details' : 'Découvrir le traitement' ?>
                         </a>
                         <a href="<?= PHONE_TEL ?>" class="bg-red-600 hover:bg-red-700 text-white p-2.5 rounded-xl transition">
                             <i data-lucide="phone" class="w-4 h-4"></i>
