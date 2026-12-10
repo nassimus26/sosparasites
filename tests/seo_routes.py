@@ -45,16 +45,22 @@ for lang in ['fr', 'en']:
             assert status == 301 and headers['Location'] == url
             for target in re.findall(r'href="(/(?:blog/|sos-)[^"]+)"', html):
                 assert get(target, lang)[0] == 200, target
-    for path in ['/blog/not-a-real-article', '/article.php', '/article.php?slug=unknown', '/article.php?slug[]=x', '/sos-unavailable', '/service.php']:
+    for path in ['/blog/not-a-real-article', '/article.php?slug=unknown', '/article.php?slug[]=x', '/sos-unavailable', '/service.php']:
         status, headers, _ = get(path, lang)
         assert status == 404 and headers.get('X-Robots-Tag') == 'noindex', (path, status)
     status, headers, _ = get('/article.php?slug=comment-se-debarrasser-des-punaises-de-lit', lang)
     assert status == 301
     target = '/blog/how-to-get-rid-of-bed-bugs' if lang == 'en' else '/blog/comment-se-debarrasser-des-punaises-de-lit'
     assert headers['Location'] == origin + target
+    for legacy_path in ['/article.php', '/article.php?slug=', '/article.php?slug=%20', '/article.php?utm_source=google']:
+        status, headers, _ = get(legacy_path, lang)
+        assert status == 301 and headers['Location'] == origin + target, (legacy_path, headers)
+        assert get(target, lang)[0] == 200
     assert origin + '/sitemap.xml' in get('/robots.txt', lang)[2]
 
 for path, lang, target in [
+    ('/article.php?lang=en', 'fr', 'https://sosparasites.com/blog/how-to-get-rid-of-bed-bugs'),
+    ('/article.php?lang=fr', 'en', 'https://sosparasites.fr/blog/comment-se-debarrasser-des-punaises-de-lit'),
     ('/sos-blatte', 'fr', 'https://sosparasites.fr/sos-cafard'),
     ('/sos-punaise-de-lit', 'en', 'https://sosparasites.com/sos-bed-bugs'),
     ('/blog/how-to-get-rid-of-bed-bugs', 'fr', 'https://sosparasites.fr/blog/comment-se-debarrasser-des-punaises-de-lit'),

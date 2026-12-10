@@ -7,6 +7,10 @@ No `/fr/` or `/en/` migration is needed.
 - Article paths live in `includes/blog_data.php` under `slugs.fr` and `slugs.en`.
   Keep published slugs stable when changing a title. The original `slug` remains
   the legacy identifier for permanent redirects from `article.php?slug=...`.
+  The bare `/article.php` endpoint (including an empty slug or tracking query)
+  permanently redirects to the bed-bug guide it displayed before the migration.
+  Keep this compatibility redirect after Google updates its index; old links
+  and bookmarks still depend on it. Unknown nonempty slugs remain 404s.
 - Services live in `includes/services_data.php`. Cafards/blattes share one
   canonical page; `/sos-blatte` redirects to `/sos-cafard`.
 - `sitemap.xml` and `robots.txt` are served dynamically by Apache rewrites.

@@ -12,7 +12,7 @@ require_once __DIR__ . '/includes/blog_data.php';
 
 $allArticles = export_blog_data();
 $requestPath = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
-$slug = $requestPath === '/article.php' ? ($_GET['slug'] ?? '') : basename(rtrim($requestPath, '/'));
+$slug = $requestPath === '/article.php' ? legacy_article_slug() : basename(rtrim($requestPath, '/'));
 $article = null;
 foreach ($allArticles as $candidate) {
     if (is_string($slug) && in_array($slug, array_merge([$candidate['slug']], array_values($candidate['slugs'])), true)) {

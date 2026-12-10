@@ -14,11 +14,20 @@ function article_path(array $article, string $lang): string {
 function service_path(array $service, string $lang): string {
     return '/' . $service['slugs'][$lang];
 }
+function legacy_article_slug(): mixed {
+    $slug = $_GET['slug'] ?? '';
+    // Before clean URLs, the bare endpoint displayed this article. Keep its
+    // indexed URL working, independently of the current dataset order.
+    if (is_string($slug) && trim($slug) === '') {
+        return 'comment-se-debarrasser-des-punaises-de-lit';
+    }
+    return $slug;
+}
 function seo_equivalents(string $path): array {
     require_once __DIR__ . '/blog_data.php';
     require_once __DIR__ . '/services_data.php';
     foreach (export_blog_data() as $article) {
-        $legacy = $_GET['slug'] ?? null;
+        $legacy = legacy_article_slug();
         if (in_array($path, [article_path($article, 'fr'), article_path($article, 'en')], true)
             || ($path === '/article.php' && is_string($legacy) && in_array($legacy, array_merge([$article['slug']], array_values($article['slugs'])), true))) {
             return ['fr' => article_path($article, 'fr'), 'en' => article_path($article, 'en')];
